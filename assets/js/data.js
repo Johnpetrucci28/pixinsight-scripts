@@ -148,20 +148,23 @@ var SCRIPTS = [
     repo: "https://github.com/Johnpetrucci28/PixInk"
   },
   {
-    id: "SuperWBPP",
-    name: "SuperWBPP",
+    id: "MultiSourceStacking",
+    name: "MultiSourceStacking",
     category: "empilement",
-    tagline: "WBPP, capable de marier caméras couleur et monochromes.",
-    summary: "Une évolution de WeightedBatchPreprocessing qui fusionne les canaux R/V/B d'une caméra couleur avec les groupes de filtres d'une caméra monochrome, puis génère une super-luminance.",
+    tagline: "Empiler ensemble les images d'une caméra couleur et d'une caméra monochrome.",
+    summary: "Prétraitement et empilement par lots qui combine, à l'intégration, les couches R/V/B extraites des sessions d'une caméra couleur avec les filtres R/V/B d'une caméra monochrome, puis construit une luminance synthétique à partir des couches choisies.",
     features: [
-      "Fusion des canaux OSC avec les groupes mono",
-      "Super-luminance synthétique à partir des couches choisies"
+      "Couches R/V/B des sessions couleur combinées avec les groupes mono du même filtre",
+      "Caméras de tailles différentes : définition de base commune pour l'alignement et le drizzle",
+      "Luminance synthétique à partir des filtres choisis",
+      "Basé sur le code de WeightedBatchPreprocessing (Pleiades Astrophoto), licence PCL 2.0 ; copyrights d'origine conservés"
     ],
-    menu: "Script › Batch Processing › SuperWBPP",
-    requires: "PixInsight 1.9.6+",
-    version: "—",
-    license: "Selon la licence de WBPP (Pleiades Astrophoto)",
-    origin: "Fork — d'après WBPP",
+    menu: "Script › AstrOlivier › MultiSourceStacking",
+    requires: "PixInsight 1.9.6 (build 1713+)",
+    pi: "1.9.6.1713:1.9.99",
+    version: "1.0.0",
+    license: "PCL 2.0",
+    origin: "Dérivé de code Pleiades Astrophoto",
     soon: true
   }
 ];
