@@ -5,7 +5,7 @@
       <p>https://johnpetrucci28.github.io/pixinsight-scripts/</p>
    </description>
    <platform os="all" arch="noarch" version="1.9.6:1.9.99">
-      <package fileName="SpectralStarMix-1.1.zip" sha1="fdf8c1a57eacfb93047b2fcf3c254101f9348797" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/SpectralStarMix/SpectralStarMix.js">
+      <package fileName="SpectralStarMix-1.1.zip" sha1="d81a4f2dc1591b75de36eb38d76046907e12746b" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/SpectralStarMix/SpectralStarMix.js">
          <title>SpectralStarMix 1.1</title>
          <description>
             <p>Recompose une image d'étoiles couleur à partir de 1 à 7 couches « étoiles seules » (L, R, V, B, SII, Hα, OIII). Chaque filtre est pondéré par son recouvrement spectral avec la vision humaine : un Hα donne un rouge juste, un OIII un bleu-vert juste, sans réglage à l'œil.</p>

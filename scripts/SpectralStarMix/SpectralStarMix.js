@@ -139,7 +139,8 @@ function robustLinearFit( refView, targetView ) {
       return { a: 1, b: 0 };
 
    var refImg = refView.image, tgtImg = targetView.image;
-   var w = refImg.width, h = refImg.height;
+   // Zone commune aux deux images : aucune lecture hors limites possible.
+   var w = Math.min( refImg.width, tgtImg.width ), h = Math.min( refImg.height, tgtImg.height );
    var total = w*h;
    var nMax = 20000;
    var step = Math.max( 1, Math.floor( total/nMax ) );
@@ -341,13 +342,13 @@ function ghsExprWrap( innerExpr, amount, b ) {
 var PREVIEW_ID = "SpectralStarMix_preview";
 
 function computeAndRun( channels, targetId, opts, previewOpts, colorOpts ) {
-   var weights = buildWeights( channels, opts );
-   if ( !weights )
-      throw new Error( "Selectionnez au moins une image dans une des 7 couches." );
-
+   // Dimensions verifiees AVANT l'egalisation des niveaux, qui lit les pixels
+   // de chaque couche aux memes coordonnees.
    var refView = null, w0 = -1, h0 = -1;
-   for ( var i = 0; i < weights.length; ++i ) {
-      var v = weights[i].view;
+   for ( var i = 0; i < channels.length; ++i ) {
+      var v = channels[i].view;
+      if ( !v || v.isNull )
+         continue;
       if ( refView == null ) {
          refView = v; w0 = v.image.width; h0 = v.image.height;
       } else if ( v.image.width != w0 || v.image.height != h0 ) {
@@ -356,6 +357,10 @@ function computeAndRun( channels, targetId, opts, previewOpts, colorOpts ) {
             ", attendu " + w0 + "x" + h0 + ")." );
       }
    }
+
+   var weights = buildWeights( channels, opts );
+   if ( !weights )
+      throw new Error( "Selectionnez au moins une image dans une des 7 couches." );
 
    // On ne ferme jamais une fenetre existante : si l'identifiant est deja pris,
    // PixInsight en attribue un autre a la nouvelle image, retrouvee plus bas.
