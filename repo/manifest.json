@@ -23,12 +23,6 @@
     "sha1": "2aafa3e0af1f8e26689e88fb72d4744610e45502",
     "releaseDate": "20261202"
   },
-  "DrizzleStack": {
-    "fileName": "DrizzleStack-1.2.zip",
-    "hash": "80e63394b27e0e496cda2e496ad9924ececb1553",
-    "sha1": "c228724fe566a44667f5bb6e62a5195dbbde8984",
-    "releaseDate": "20261202"
-  },
   "BatchSaveWorkspace": {
     "fileName": "BatchSaveWorkspace-1.0.zip",
     "hash": "a92a30334a23d488d0d32b15bb1be1493859abe6",

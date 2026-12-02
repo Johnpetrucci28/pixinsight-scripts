@@ -9,12 +9,8 @@ Scripts PixInsight gratuits d'AstrOlivier, et le site qui les présente :
 | Mix Hα + Luminance | Couleur | Script › AstrOlivier › Mix Ha-Luminance |
 | SHO + RVB Mix | Couleur | Script › AstrOlivier › SHORGBMix |
 | Fusion de masques (max) | Masques | Script › AstrOlivier › FusionMasquesMax |
-| DrizzleStack | Empilement | Script › AstrOlivier › DrizzleStack |
-| MultiSourceStacking ¹ | Empilement | Script › AstrOlivier › MultiSourceStacking |
 | BatchSaveWorkspace | Utilitaires | Script › AstrOlivier › BatchSaveWorkspace |
 | PixInk | Retouche | Script › AstrOlivier › PixInk |
-
-¹ Installation manuelle uniquement pour l'instant (pas encore dans le dépôt de mises à jour). Basé sur le code de WeightedBatchPreprocessing (Pleiades Astrophoto), sous PixInsight Class Library License 2.0 ; copyrights d'origine conservés dans les fichiers.
 
 ## Installation
 

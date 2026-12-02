@@ -54,14 +54,4 @@
          </description>
       </package>
    </platform>
-   <platform os="all" arch="noarch" version="1.9.6.1713:1.9.99">
-      <package fileName="DrizzleStack-1.2.zip" sha1="c228724fe566a44667f5bb6e62a5195dbbde8984" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/DrizzleStack/DrizzleStack.js">
-         <title>DrizzleStack 1.2</title>
-         <description>
-            <p>Retrouve dans un dossier racine toutes les images alignées (*_r.xisf / *_r.fits) et leurs fichiers drizzle, intègre, drizzle, puis propose une résolution astrométrique. Idéal pour ajouter une nouvelle nuit à un projet existant sans relancer tout le prétraitement.</p>
-            <p>Menu : Script › AstrOlivier › DrizzleStack. Licence : MIT. Requis : PixInsight 1.9.6 (build 1713+), StarAlignment avec « Generate drizzle data ».</p>
-            <p>https://johnpetrucci28.github.io/pixinsight-scripts/#DrizzleStack</p>
-         </description>
-      </package>
-   </platform>
 </xri>

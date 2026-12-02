@@ -8,7 +8,6 @@ var CATEGORIES = [
   { id: "all", label: "Tous" },
   { id: "couleur", label: "Couleur" },
   { id: "masques", label: "Masques" },
-  { id: "empilement", label: "Empilement" },
   { id: "retouche", label: "Retouche" },
   { id: "utilitaires", label: "Utilitaires" }
 ];
@@ -89,27 +88,6 @@ var SCRIPTS = [
     origin: "Création"
   },
   {
-    id: "DrizzleStack",
-    name: "DrizzleStack",
-    category: "empilement",
-    tagline: "Empiler plusieurs sessions déjà alignées, puis drizzler, en un seul passage.",
-    summary: "Retrouve dans un dossier racine toutes les images alignées (*_r.xisf / *_r.fits) et leurs fichiers drizzle, intègre, drizzle, puis propose une résolution astrométrique. Idéal pour ajouter une nouvelle nuit à un projet existant sans relancer tout le prétraitement.",
-    features: [
-      "Recherche récursive des images alignées et des fichiers .xdrz",
-      "Normalisation locale (.xnml) proposée automatiquement si présente",
-      "ImageIntegration puis DrizzleIntegration enchaînés",
-      "Résolution astrométrique de l'empilement, puis du drizzle",
-      "Résultats enregistrés dans le dossier racine, sans jamais remplacer un fichier sans votre accord",
-      "Attention : ImageIntegration met à jour les fichiers drizzle (.xdrz) des images alignées"
-    ],
-    menu: "Script › AstrOlivier › DrizzleStack",
-    requires: "PixInsight 1.9.6 (build 1713+), StarAlignment avec « Generate drizzle data »",
-    version: "1.2",
-    pi: "1.9.6.1713:1.9.99",
-    license: "MIT",
-    origin: "Création"
-  },
-  {
     id: "BatchSaveWorkspace",
     name: "BatchSaveWorkspace",
     category: "utilitaires",
@@ -146,25 +124,5 @@ var SCRIPTS = [
     license: "MIT",
     origin: "Création",
     repo: "https://github.com/Johnpetrucci28/PixInk"
-  },
-  {
-    id: "MultiSourceStacking",
-    name: "MultiSourceStacking",
-    category: "empilement",
-    tagline: "Empiler ensemble les images d'une caméra couleur et d'une caméra monochrome.",
-    summary: "Prétraitement et empilement par lots qui combine, à l'intégration, les couches R/V/B extraites des sessions d'une caméra couleur avec les filtres R/V/B d'une caméra monochrome, puis construit une luminance synthétique à partir des couches choisies.",
-    features: [
-      "Couches R/V/B des sessions couleur combinées avec les groupes mono du même filtre",
-      "Caméras de tailles différentes : définition de base commune pour l'alignement et le drizzle",
-      "Luminance synthétique à partir des filtres choisis",
-      "Basé sur le code de WeightedBatchPreprocessing (Pleiades Astrophoto), licence PCL 2.0 ; copyrights d'origine conservés"
-    ],
-    menu: "Script › AstrOlivier › MultiSourceStacking",
-    requires: "PixInsight 1.9.6 (build 1713+)",
-    pi: "1.9.6.1713:1.9.99",
-    version: "1.0.0",
-    license: "PCL 2.0",
-    origin: "Dérivé de code Pleiades Astrophoto",
-    noRepo: true
   }
 ];
