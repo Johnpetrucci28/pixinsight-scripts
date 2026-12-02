@@ -1,28 +1,24 @@
 #engine v8
 
 #feature-id    PixInk : AstrOlivier > PixInk
-#feature-info  Un pinceau libre a la Photoshop pour PixInsight -- couleur, taille, opacite, degrade (durete du bord).
+#feature-info  Un pinceau libre pour PixInsight -- couleur, taille, opacite, degrade (durete du bord).
 
 #include <pjsr/controls/SimpleColorDialog.js>
 
 /*
  * PixInk -- pinceau libre pour PixInsight.
  *
- * PixInsight n'a pas d'outil pinceau natif au sens Photoshop (couleur/
- * taille/opacite/degrade reglables a la volee, trace a main levee). Ce
- * script le construit entierement en PJSR.
+ * Un pinceau a main levee (couleur, taille, opacite et degrade reglables
+ * a la volee), construit entierement en PJSR.
  *
- * NOTE sur la portee (meme finding que IA Stamp's own IAStamp.js -- pas
- * redecouvert ici, cite directement): PJSR n'a aucun moyen d'accrocher des
+ * NOTE sur la portee : PJSR n'a aucun moyen d'accrocher des
  * evenements souris sur le viewport reel d'une ImageWindow/View -- confirme
  * contre la doc locale (aucun onMouse* documente sur ces classes) et contre
  * les scripts communautaires livres avec PixInsight. Un vrai outil interactif
  * au niveau de CloneStamp est un module PCL compile en C++, pas un .js. Ce
- * script trace donc sur le canvas de sa PROPRE boite de dialogue, exactement
- * comme IAStamp.js et HaloRemoverPI.js le font deja.
+ * script trace donc sur le canvas de sa PROPRE boite de dialogue.
  *
- * Workflow "copie de travail" -- meme garde-fou que les deux autres scripts
- * de ce depot: chaque trait de pinceau est ecrit dans une ImageWindow interne
+ * Workflow "copie de travail" : chaque trait de pinceau est ecrit dans une ImageWindow interne
  * (jamais la vue reelle) jusqu'a "Appliquer a l'image", qui commite toute la
  * session en un seul geste annulable (Ctrl+Z dans PixInsight, via
  * View.beginProcess(UndoFlag.PixelData)/endProcess() + Image.assign() --
@@ -32,25 +28,20 @@
  * Degrade (parametre demande explicitement): un trait de pinceau est une
  * union de "dabs" circulaires le long du trace. Chaque dab a une alpha qui
  * vaut 1 jusqu'a un rayon interieur, puis retombe vers 0 en suivant une
- * smoothstep (3t^2-2t^3) jusqu'au rayon plein -- exactement la notion de
- * "Hardness" de Photoshop, mais exposee ici comme "Degrade" (0% = bord net,
- * donc equivalent a Hardness=100%; 100% = degrade maximal / pinceau tres
- * doux, equivalent a Hardness=0%) pour coller au mot choisi par
- * l'utilisateur plutot qu'a la convention anglaise.
+ * smoothstep (3t^2-2t^3) jusqu'au rayon plein. Le reglage "Degrade" fixe
+ * ce rayon interieur : 0% = bord net (disque plein), 100% = degrade maximal
+ * sur tout le rayon (pinceau tres doux).
  *
  * Opacite plafonnee PAR TRAIT, pas par dab: a l'interieur d'un seul trait
  * continu (appui -> relachement), l'alpha de chaque pixel est le MAX de
  * tous les dabs qui le recouvrent (pas une somme) -- deux dabs qui se
  * chevauchent dans le meme trait ne foncent donc jamais plus que l'opacite
- * choisie, exactement le comportement du curseur "Opacity" de Photoshop
- * (par opposition a "Flow", qu'on ne cherche pas a reproduire ici). Deux
- * traits SEPARES (deux appuis differents), eux, s'accumulent normalement --
- * repasser plusieurs fois fonce le trait, comme dans Photoshop.
+ * choisie. Deux traits SEPARES (deux appuis differents), eux, s'accumulent
+ * normalement -- repasser plusieurs fois fonce le trait.
  *
  * Tout le calcul qui touche reellement les pixels commis (rasterisation du
  * trait + mix couleur/opacite) est fait a la main sur des Float64Array
- * (meme technique que applyBlend() de HaloRemoverPI.js et
- * iastampRasterizeMask() de IAStamp.js) -- PAS via les modes de composition
+ * -- PAS via les modes de composition
  * natifs de Graphics/Bitmap, dont le comportement exact en presence d'alpha
  * non pre-multiplie n'est pas assez documente pour qu'on lui fasse confiance
  * sur des donnees qui comptent. Graphics/Bitmap ne servent qu'a l'AFFICHAGE
@@ -68,8 +59,7 @@
  * vers quoi revenir) qui n'a pas de raison d'exister tant que ce n'est pas
  * demande. "Reinitialiser" (retour a l'image d'origine, tout court) couvre
  * le cas "je me suis loupe", et "Annuler le dernier trait" est un
- * historique multi-niveaux (contrairement au simple "un seul niveau" de
- * HaloRemoverPI/IAStamp -- chaque trait ne coute qu'un petit tampon limite
+ * historique multi-niveaux (chaque trait ne coute qu'un petit tampon limite
  * a sa boite englobante, donc empiler tout l'historique de la session est
  * bon marche).
  */
@@ -92,10 +82,8 @@ CoreApplication.ensureMinimumVersion( 1, 9, 4 );
 #define STF_TARGET_BKG    0.25
 
 // ============================================================================
-// Persisted settings (brush defaults only -- same helper pattern as
-// hrpiLoadSetting/hrpiSaveSetting in HaloRemoverPI.js, generalized to numeric
-// types via Settings.lastReadOK instead of the string-length check that only
-// worked for strings).
+// Persisted settings (brush defaults only; numeric types checked via
+// Settings.lastReadOK).
 // ============================================================================
 
 function pinkLoadSetting( key, dataType, defaultValue )
@@ -132,7 +120,7 @@ function pinkStrokeBBox( points, radius, imgW, imgH )
 
 // hardness in [0,1]: 1 = bord net (disque plein), 0 = degrade complet sur
 // tout le rayon. Smoothstep entre le rayon interieur et le rayon plein --
-// continue et sans anneau dur, comme le pinceau rond doux de Photoshop.
+// continue et sans anneau dur.
 function pinkRasterizeStrokeAlpha( points, radius, hardness, rect )
 {
    var w = rect.width, h = rect.height;
@@ -177,13 +165,8 @@ function pinkRasterizeStrokeAlpha( points, radius, hardness, rect )
 
 // ============================================================================
 // Auto STF -- for DISPLAY ONLY (never touches the working copy's real
-// samples). Ported from the same already-verified AutoStretch.js algorithm
-// HaloRemoverPI.js's hrpiCalculateStretch()/hrpiFindMidtonesBalance() use
-// (itself ported faithfully from PixInsight's own bundled AutoStretch.js,
-// see that script's own top-of-file note for the debugging history behind
-// picking this exact formula) -- not re-derived here, generalized to take
-// an explicit channel index so it also works per-channel on color images
-// (HaloRemoverPI.js only ever needed channel 0, mono-only by design).
+// samples). Same formula as PixInsight's bundled AutoStretch.js, taking an
+// explicit channel index so it also works per-channel on color images.
 // ============================================================================
 
 function pinkFindMidtonesBalance( v0, v1, eps )
@@ -220,8 +203,8 @@ function pinkCalculateStretch( image, channel )
 
 // Unlinked per-channel stretch on color images (each of R/G/B gets its own
 // row -- rows 0,1,2 of HistogramTransformation.H), a single stretch on the
-// RGB/K row (index 3) for mono -- same convention HaloRemoverPI.js verified
-// against PixInsight's own AutoStretch.js: R/G/B rows apply independently,
+// RGB/K row (index 3) for mono -- same convention as PixInsight's own
+// AutoStretch.js: R/G/B rows apply independently,
 // THEN the RGB/K row applies to all channels together, so leaving RGB/K at
 // identity when R/G/B already carry the real stretch composes correctly.
 function pinkRebuildPreview( dialog )
@@ -316,9 +299,8 @@ var PinkColorSwatch = class extends Control
 // ============================================================================
 // Paint viewport: scrollable/zoomable canvas showing the working image's
 // current rendered pixels. Left-drag paints; mouse wheel zooms on the
-// cursor; Ctrl+right-click-drag live-resizes the brush -- same mechanics as
-// IAStamp.js's own StampViewport, generalized (continuous alpha instead of
-// a binary mask, plus a live per-dab preview during the drag).
+// cursor; Ctrl+right-click-drag live-resizes the brush, with a live
+// per-dab preview during the drag.
 // ============================================================================
 
 var PixInkViewport = class extends ScrollBox
@@ -582,8 +564,7 @@ var PixInkDialog = class extends Dialog
 
       // -- new-instance / execute icons -- same standard icons and bottom-left
       // placement as PixInsight's own bundled scripts (e.g. Toolbox/
-      // GraXpertDenoise.js's newInstanceButton/ok_Button) and as
-      // HaloRemoverPI.js's own configSizer.
+      // GraXpertDenoise.js's newInstanceButton/ok_Button).
       this.newInstanceButton = new ToolButton( this );
       this.newInstanceButton.icon = this.scaledResource( ":/process-interface/new-instance.png" );
       this.newInstanceButton.setScaledFixedSize( 24, 24 );
@@ -619,7 +600,7 @@ var PixInkDialog = class extends Dialog
       this.opacityControl.slider.setRange( 1, 100 );
       this.opacityControl.setPrecision( 0 );
       this.opacityControl.setValue( this.brushOpacity );
-      this.opacityControl.toolTip = "Opacite maximale d'UN trait continu -- repasser sur un trait deja leve fonce a nouveau (comme Photoshop).";
+      this.opacityControl.toolTip = "Opacite maximale d'UN trait continu -- repasser sur un trait deja leve fonce a nouveau.";
       this.opacityControl.onValueUpdated = ( value ) => { this.brushOpacity = value; pinkSaveSetting( "brushOpacity", DataType.Double, value ); };
 
       this.degradeControl = new NumericControl( this );
@@ -628,7 +609,7 @@ var PixInkDialog = class extends Dialog
       this.degradeControl.slider.setRange( 0, 100 );
       this.degradeControl.setPrecision( 0 );
       this.degradeControl.setValue( this.brushDegrade );
-      this.degradeControl.toolTip = "0% = bord net, 100% = degrade maximal sur tout le rayon (equivalent a l'inverse de \"Hardness\" dans Photoshop).";
+      this.degradeControl.toolTip = "0% = bord net, 100% = degrade maximal sur tout le rayon.";
       this.degradeControl.onValueUpdated = ( value ) => { this.brushDegrade = value; pinkSaveSetting( "brushDegrade", DataType.Double, value ); this.viewport.viewport.update(); };
 
       this.zoomOutButton = new ToolButton( this );

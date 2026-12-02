@@ -357,9 +357,12 @@ function computeAndRun( channels, targetId, opts, previewOpts, colorOpts ) {
       }
    }
 
-   var existing = ImageWindow.windowById( targetId );
-   if ( existing && !existing.isNull )
-      existing.forceClose();
+   // On ne ferme jamais une fenetre existante : si l'identifiant est deja pris,
+   // PixInsight en attribue un autre a la nouvelle image, retrouvee plus bas.
+   var idsBefore = {};
+   var before = ImageWindow.windows;
+   for ( var k = 0; k < before.length; ++k )
+      idsBefore[ before[k].mainView.id ] = true;
 
    var exprR = buildExpr( weights, "R" );
    var exprG = buildExpr( weights, "G" );
@@ -400,7 +403,11 @@ function computeAndRun( channels, targetId, opts, previewOpts, colorOpts ) {
    if ( !P.executeOn( refView ) )
       throw new Error( "Echec de l'execution de PixelMath." );
 
-   var win = ImageWindow.windowById( targetId );
+   // La fenetre creee par ce script : celle qui n'existait pas avant PixelMath.
+   var win = null;
+   var after = ImageWindow.windows;
+   for ( var k = 0; k < after.length; ++k )
+      if ( !idsBefore[ after[k].mainView.id ] ) { win = after[k]; break; }
    if ( !win || win.isNull )
       throw new Error( "Fenetre de resultat introuvable apres execution de PixelMath." );
 
@@ -611,7 +618,9 @@ function StarMixDialog() {
    this.previewButton.text = "Rafraichir l'apercu";
    this.previewButton.onClick = function() {
       var d = this.dialog;
-      d.doRun( PREVIEW_ID, { amount: d.amountCtrl.value, b: d.localIntensityCtrl.value } );
+      // Remplace l'apercu precedent cree par ce script (et lui seul).
+      d.closeOwnPreview();
+      d.previewWindow = d.doRun( PREVIEW_ID, { amount: d.amountCtrl.value, b: d.localIntensityCtrl.value } );
    };
 
    this.outputLabel = new Label( this );
@@ -631,11 +640,9 @@ function StarMixDialog() {
          id = "StarMix_RVBSHO";
       var ghsForOutput = d.applyGHSToOutputCheck.checked ?
          { amount: d.amountCtrl.value, b: d.localIntensityCtrl.value } : null;
-      d.doRun( id, ghsForOutput );
-      // L'image finale remplace l'apercu : on ferme l'apercu devenu inutile.
-      var prev = ImageWindow.windowById( PREVIEW_ID );
-      if ( prev && !prev.isNull )
-         prev.forceClose();
+      // L'image finale remplace l'apercu : on ferme l'apercu cree par ce script.
+      if ( d.doRun( id, ghsForOutput ) )
+         d.closeOwnPreview();
    };
 
    this.closeButton = new PushButton( this );
@@ -692,11 +699,20 @@ StarMixDialog.prototype.doRun = function( targetId, previewOpts ) {
                         scnrAmount: this.scnrCtrl.value };
       var result = computeAndRun( this.getChannelsState(), targetId, opts, previewOpts, colorOpts );
       this.updateInfo( result.weights );
+      return result.window;
    } catch ( e ) {
       Console.criticalln( e.toString() );
       (new MessageBox( "Erreur : " + e.message, "SpectralStarMix",
                         StdIcon_Error, StdButton_Ok )).execute();
+      return null;
    }
+};
+
+// Ferme uniquement la fenetre d'apercu creee par ce script, par sa reference.
+StarMixDialog.prototype.closeOwnPreview = function() {
+   if ( this.previewWindow && !this.previewWindow.isNull )
+      this.previewWindow.forceClose();
+   this.previewWindow = null;
 };
 
 function main() {
@@ -707,13 +723,12 @@ function main() {
          "SpectralStarMix", StdIcon_Warning, StdButton_Ok )).execute();
 
    var dlg = new StarMixDialog();
+   dlg.previewWindow = null;
    dlg.execute();
 
-   // Filet de securite : quelle que soit la facon dont la boite de dialogue
-   // s'est fermee, on ne laisse pas trainer la fenetre d'apercu.
-   var prev = ImageWindow.windowById( PREVIEW_ID );
-   if ( prev && !prev.isNull )
-      prev.forceClose();
+   // Quelle que soit la facon dont la boite de dialogue s'est fermee, on ne
+   // laisse pas trainer l'apercu cree par ce script (et seulement celui-la).
+   dlg.closeOwnPreview();
 }
 
 main();

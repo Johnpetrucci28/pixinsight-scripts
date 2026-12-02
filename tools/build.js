@@ -26,7 +26,8 @@ const REPO = path.join(ROOT, "repo");
 const MANIFEST = path.join(REPO, "manifest.json");
 const INSTALL_DIR = "src/scripts/AstrOlivier";
 const SITE = "https://johnpetrucci28.github.io/pixinsight-scripts/";
-const PI_VERSIONS = "1.9.0:1.9.99";
+// Plage par défaut ; « pi » dans data.js la restreint (ex. build de signature).
+const PI_VERSIONS = "1.9.6:1.9.99";
 // Le tar de Windows (bsdtar) sait produire des zip avec des chemins « / ».
 const TAR = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
 const SKIP = new Set(["__pycache__", ".venv", "venv", ".git", "Thumbs.db", "desktop.ini"]);
@@ -112,7 +113,7 @@ for (const f of fs.readdirSync(REPO)) if (!keep.has(f)) { rmrf(path.join(REPO, f
 for (const f of fs.readdirSync(DL)) if (!scripts.some(s => s.id + ".zip" === f)) { rmrf(path.join(DL, f)); console.log("supprimé  downloads/" + f); }
 
 // --- updates.xri ---------------------------------------------------------------
-const pkgs = scripts.map(s => {
+const pkgXml = s => {
   const m = next[s.id];
   const files = listFiles(path.join(SRC, s.id)).filter(f => /\.(js|jsh|xsgn)$/i.test(f) && !f.includes("/"));
   const remove = files.map(f => `${INSTALL_DIR}/${s.id}/${f}`).join(",");
@@ -124,7 +125,13 @@ const pkgs = scripts.map(s => {
             <p>${xml(SITE)}#${xml(s.id)}</p>
          </description>
       </package>`;
-}).join("\n");
+};
+// Un élément <platform> par plage de versions (« pi » dans data.js, sinon PI_VERSIONS).
+const groups = {};
+for (const s of scripts) (groups[s.pi || PI_VERSIONS] = groups[s.pi || PI_VERSIONS] || []).push(s);
+const platforms = Object.keys(groups).map(v =>
+  `   <platform os="all" arch="noarch" version="${v}">\n${groups[v].map(pkgXml).join("\n")}\n   </platform>`
+).join("\n");
 
 const xri = `<?xml version="1.0" encoding="UTF-8"?>
 <xri version="1.0">
@@ -132,9 +139,7 @@ const xri = `<?xml version="1.0" encoding="UTF-8"?>
       <p>AstrOlivier : scripts PixInsight gratuits. Ils s'installent dans le menu Script &gt; AstrOlivier.</p>
       <p>${xml(SITE)}</p>
    </description>
-   <platform os="all" arch="noarch" version="${PI_VERSIONS}">
-${pkgs}
-   </platform>
+${platforms}
 </xri>
 `;
 fs.writeFileSync(path.join(REPO, "updates.xri"), xri, "utf8");

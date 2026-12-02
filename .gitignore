@@ -13,7 +13,8 @@ desktop.ini
 /Mélange Ha luminance IC434_files/
 
 # scripts/ : liste blanche. Un script n'est publié que s'il est ajouté ici
-# (les scripts d'autres auteurs, HaloNet, Foraxx et SuperWBPP restent ignorés).
+# (les scripts d'autres auteurs, HaloNet, Foraxx et SuperWBPP restent ignorés ;
+# IA Stamp et CanonBandingReduction sont exclus par les règles CPD 5.3, 5.8, 5.10 et 7.4).
 /scripts/*
 !/scripts/SpectralStarMix/
 !/scripts/MixHaL/
@@ -21,6 +22,4 @@ desktop.ini
 !/scripts/DrizzleStack/
 !/scripts/BatchSaveWorkspace/
 !/scripts/PixInk/
-!/scripts/IAStamp/
-!/scripts/CanonBandingReduction/
 !/scripts/SHORGBMix/

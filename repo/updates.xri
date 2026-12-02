@@ -4,12 +4,12 @@
       <p>AstrOlivier : scripts PixInsight gratuits. Ils s'installent dans le menu Script &gt; AstrOlivier.</p>
       <p>https://johnpetrucci28.github.io/pixinsight-scripts/</p>
    </description>
-   <platform os="all" arch="noarch" version="1.9.0:1.9.99">
-      <package fileName="SpectralStarMix-1.0.zip" sha1="54238c473e16689e151b00dac0082a6139d69164" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/SpectralStarMix/SpectralStarMix.js">
-         <title>SpectralStarMix 1.0</title>
+   <platform os="all" arch="noarch" version="1.9.6:1.9.99">
+      <package fileName="SpectralStarMix-1.1.zip" sha1="fdf8c1a57eacfb93047b2fcf3c254101f9348797" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/SpectralStarMix/SpectralStarMix.js">
+         <title>SpectralStarMix 1.1</title>
          <description>
             <p>Recompose une image d'étoiles couleur à partir de 1 à 7 couches « étoiles seules » (L, R, V, B, SII, Hα, OIII). Chaque filtre est pondéré par son recouvrement spectral avec la vision humaine : un Hα donne un rouge juste, un OIII un bleu-vert juste, sans réglage à l'œil.</p>
-            <p>Menu : Script › AstrOlivier › SpectralStarMix. Licence : MIT. Requis : PixInsight 1.8.9+.</p>
+            <p>Menu : Script › AstrOlivier › SpectralStarMix. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#SpectralStarMix</p>
          </description>
       </package>
@@ -17,7 +17,7 @@
          <title>Mix Hα + Luminance 1.0</title>
          <description>
             <p>Mélange une couche Hα à la luminance pour révéler les nébuleuses sans écraser le reste de l'image. Trois modes de fusion, un aperçu actualisable pour comparer avant de valider.</p>
-            <p>Menu : Script › AstrOlivier › Mix Ha-Luminance. Licence : MIT. Requis : PixInsight 1.9+ (moteur V8).</p>
+            <p>Menu : Script › AstrOlivier › Mix Ha-Luminance. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#MixHaL</p>
          </description>
       </package>
@@ -25,7 +25,7 @@
          <title>SHO + RVB Mix 1.2</title>
          <description>
             <p>Ajoute jusqu'à trois couches bande étroite à une image RVB, avec un réglage indépendant pour chacune : poids, fond, gamma, couleur de projection et soustraction du continuum. Luminance et masque optionnels, palette Foraxx dynamique incluse.</p>
-            <p>Menu : Script › AstrOlivier › SHORGBMix. Licence : MIT. Requis : PixInsight 1.9+.</p>
+            <p>Menu : Script › AstrOlivier › SHORGBMix. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#SHORGBMix</p>
          </description>
       </package>
@@ -33,48 +33,34 @@
          <title>Fusion de masques (max) 1.0</title>
          <description>
             <p>Combine deux ou trois masques en niveaux de gris par maximum (et non minimum) : chaque zone protégée par l'un des masques le reste dans le résultat. Dilatation et lissage optionnels pour adoucir les transitions.</p>
-            <p>Menu : Script › AstrOlivier › FusionMasquesMax. Licence : MIT. Requis : PixInsight 1.8.9+.</p>
+            <p>Menu : Script › AstrOlivier › FusionMasquesMax. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#FusionMasquesMax</p>
-         </description>
-      </package>
-      <package fileName="DrizzleStack-1.0.zip" sha1="486f853efc01c9e430b1e210ebb9f1f66d47ed0a" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/DrizzleStack/DrizzleStack.js">
-         <title>DrizzleStack 1.0</title>
-         <description>
-            <p>Retrouve dans un dossier racine toutes les images alignées (*_r.xisf / *_r.fits) et leurs fichiers drizzle, intègre, drizzle, puis propose une résolution astrométrique. Idéal pour ajouter une nouvelle nuit à un projet existant sans relancer tout le prétraitement.</p>
-            <p>Menu : Script › AstrOlivier › DrizzleStack. Licence : MIT. Requis : PixInsight 1.9.6+, StarAlignment avec « Generate drizzle data ».</p>
-            <p>https://johnpetrucci28.github.io/pixinsight-scripts/#DrizzleStack</p>
          </description>
       </package>
       <package fileName="BatchSaveWorkspace-1.0.zip" sha1="378183fea7f4d5f7b8efb163eaec8f2f3433f903" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/BatchSaveWorkspace/BatchSaveWorkspace.js">
          <title>BatchSaveWorkspace 1.0</title>
          <description>
             <p>Fini les « Enregistrer sous… » à la chaîne : cochez les fenêtres voulues, choisissez un dossier et un format, c'est fait.</p>
-            <p>Menu : Script › AstrOlivier › BatchSaveWorkspace. Licence : MIT. Requis : PixInsight 1.9+ (moteur V8).</p>
+            <p>Menu : Script › AstrOlivier › BatchSaveWorkspace. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#BatchSaveWorkspace</p>
          </description>
       </package>
-      <package fileName="PixInk-1.0.0.zip" sha1="717da8c772061d4cbf3f507c0e4c45ccaab5dffa" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/PixInk/PixInk.js">
-         <title>PixInk 1.0.0</title>
+      <package fileName="PixInk-1.0.1.zip" sha1="0dfebb329ce064c60b8574e5bfb5a591cf5a9a0d" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/PixInk/PixInk.js">
+         <title>PixInk 1.0.1</title>
          <description>
-            <p>Un pinceau à main levée façon Photoshop : couleur, taille, opacité et dureté du bord réglables à la volée. On peint sur une copie de travail ; rien ne touche l'image tant qu'on n'a pas cliqué « Appliquer ».</p>
-            <p>Menu : Script › AstrOlivier › PixInk. Licence : MIT. Requis : PixInsight 1.9+ (moteur V8).</p>
+            <p>Un pinceau à main levée : couleur, taille, opacité et dureté du bord réglables à la volée. On peint sur une copie de travail ; rien ne touche l'image tant qu'on n'a pas cliqué « Appliquer ».</p>
+            <p>Menu : Script › AstrOlivier › PixInk. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#PixInk</p>
          </description>
       </package>
-      <package fileName="IAStamp-1.0.zip" sha1="01cb6d1d2c6f136a75488b88d085c1099c73563b" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/IAStamp/IAStamp.js">
-         <title>IA Stamp 1.0</title>
+   </platform>
+   <platform os="all" arch="noarch" version="1.9.6.1713:1.9.99">
+      <package fileName="DrizzleStack-1.1.zip" sha1="f91ca22f75bc4e038fb87292bf2fb517b20925d3" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/DrizzleStack/DrizzleStack.js">
+         <title>DrizzleStack 1.1</title>
          <description>
-            <p>Peignez un halo résiduel, une traînée de satellite ou un pixel chaud, cliquez « Tamponner » : la zone est régénérée par un modèle d'inpainting (LaMa) ou par un algorithme classique, directement sur les données linéaires.</p>
-            <p>Menu : Script › AstrOlivier › IA Stamp. Licence : MIT. Requis : PixInsight 1.9.4+, Python 3 (voir INSTALLATION_PYTHON.md).</p>
-            <p>https://johnpetrucci28.github.io/pixinsight-scripts/#IAStamp</p>
-         </description>
-      </package>
-      <package fileName="CanonBandingReduction-0.9.4.zip" sha1="223ac00773f2de0381f1b28b5a98eba2c667de47" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/CanonBandingReduction/CanonBandingReduction.js,src/scripts/AstrOlivier/CanonBandingReduction/CanonBandingReduction.xsgn">
-         <title>Canon Banding Reduction 0.9.4 0.9.4</title>
-         <description>
-            <p>Version modifiée du script de Georg Viehoever. Ajoute la correction des bandes verticales, un aperçu zoomable et une bascule avant / après.</p>
-            <p>Menu : Script › AstrOlivier › CanonBandingReduction. Licence : GPL v3. Requis : PixInsight 1.8.9+.</p>
-            <p>https://johnpetrucci28.github.io/pixinsight-scripts/#CanonBandingReduction</p>
+            <p>Retrouve dans un dossier racine toutes les images alignées (*_r.xisf / *_r.fits) et leurs fichiers drizzle, intègre, drizzle, puis propose une résolution astrométrique. Idéal pour ajouter une nouvelle nuit à un projet existant sans relancer tout le prétraitement.</p>
+            <p>Menu : Script › AstrOlivier › DrizzleStack. Licence : MIT. Requis : PixInsight 1.9.6 (build 1713+), StarAlignment avec « Generate drizzle data ».</p>
+            <p>https://johnpetrucci28.github.io/pixinsight-scripts/#DrizzleStack</p>
          </description>
       </package>
    </platform>

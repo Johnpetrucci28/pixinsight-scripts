@@ -12,8 +12,6 @@ Scripts PixInsight gratuits d'AstrOlivier, et le site qui les présente :
 | DrizzleStack | Empilement | Script › AstrOlivier › DrizzleStack |
 | BatchSaveWorkspace | Utilitaires | Script › AstrOlivier › BatchSaveWorkspace |
 | PixInk | Retouche | Script › AstrOlivier › PixInk |
-| IA Stamp | Retouche | Script › AstrOlivier › IA Stamp |
-| Canon Banding Reduction 0.9.4 (fork) | Correction | Script › AstrOlivier › CanonBandingReduction |
 
 ## Installation
 
@@ -38,7 +36,5 @@ Publier ou mettre à jour un script : voir [tools/PUBLIER.md](tools/PUBLIER.md).
 ## Licences
 
 Mes propres scripts sont sous **licence MIT** (fichier `LICENSE` dans chaque dossier).
-Les forks gardent la licence et le copyright de leur auteur d'origine :
-Canon Banding Reduction (Georg Viehoever, GPL v3).
 
 PixInsight est une marque de Pleiades Astrophoto S.L.

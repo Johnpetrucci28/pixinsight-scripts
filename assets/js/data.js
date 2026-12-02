@@ -10,7 +10,6 @@ var CATEGORIES = [
   { id: "masques", label: "Masques" },
   { id: "empilement", label: "Empilement" },
   { id: "retouche", label: "Retouche" },
-  { id: "correction", label: "Correction" },
   { id: "utilitaires", label: "Utilitaires" }
 ];
 
@@ -29,8 +28,8 @@ var SCRIPTS = [
       "Sortie linéaire par défaut, prête à réinjecter dans votre traitement"
     ],
     menu: "Script › AstrOlivier › SpectralStarMix",
-    requires: "PixInsight 1.8.9+",
-    version: "1.0",
+    requires: "PixInsight 1.9.6+",
+    version: "1.1",
     license: "MIT",
     origin: "Création"
   },
@@ -47,7 +46,7 @@ var SCRIPTS = [
       "Aperçu actualisable dans une fenêtre dédiée"
     ],
     menu: "Script › AstrOlivier › Mix Ha-Luminance",
-    requires: "PixInsight 1.9+ (moteur V8)",
+    requires: "PixInsight 1.9.6+",
     version: "1.0",
     license: "MIT",
     origin: "Création"
@@ -66,7 +65,7 @@ var SCRIPTS = [
       "Luminance optionnelle par la méthode du rapport, sur données linéaires"
     ],
     menu: "Script › AstrOlivier › SHORGBMix",
-    requires: "PixInsight 1.9+",
+    requires: "PixInsight 1.9.6+",
     version: "1.2",
     license: "MIT",
     origin: "Création"
@@ -84,7 +83,7 @@ var SCRIPTS = [
       "Fonctionne avec 2 ou 3 masques ouverts"
     ],
     menu: "Script › AstrOlivier › FusionMasquesMax",
-    requires: "PixInsight 1.8.9+",
+    requires: "PixInsight 1.9.6+",
     version: "1.0",
     license: "MIT",
     origin: "Création"
@@ -100,11 +99,13 @@ var SCRIPTS = [
       "Normalisation locale (.xnml) proposée automatiquement si présente",
       "ImageIntegration puis DrizzleIntegration enchaînés",
       "Résolution astrométrique de l'empilement, puis du drizzle",
-      "Tout est enregistré dans le dossier racine"
+      "Résultats enregistrés dans le dossier racine, sans jamais remplacer un fichier sans votre accord",
+      "Attention : ImageIntegration met à jour les fichiers drizzle (.xdrz) des images alignées"
     ],
     menu: "Script › AstrOlivier › DrizzleStack",
-    requires: "PixInsight 1.9.6+, StarAlignment avec « Generate drizzle data »",
-    version: "1.0",
+    requires: "PixInsight 1.9.6 (build 1713+), StarAlignment avec « Generate drizzle data »",
+    version: "1.1",
+    pi: "1.9.6.1713:1.9.99",
     license: "MIT",
     origin: "Création"
   },
@@ -121,7 +122,7 @@ var SCRIPTS = [
       "Écrasement des fichiers existants au choix"
     ],
     menu: "Script › AstrOlivier › BatchSaveWorkspace",
-    requires: "PixInsight 1.9+ (moteur V8)",
+    requires: "PixInsight 1.9.6+",
     version: "1.0",
     license: "MIT",
     origin: "Création"
@@ -131,56 +132,20 @@ var SCRIPTS = [
     name: "PixInk",
     category: "retouche",
     tagline: "Le pinceau qui manquait à PixInsight.",
-    summary: "Un pinceau à main levée façon Photoshop : couleur, taille, opacité et dureté du bord réglables à la volée. On peint sur une copie de travail ; rien ne touche l'image tant qu'on n'a pas cliqué « Appliquer ».",
+    summary: "Un pinceau à main levée : couleur, taille, opacité et dureté du bord réglables à la volée. On peint sur une copie de travail ; rien ne touche l'image tant qu'on n'a pas cliqué « Appliquer ».",
     features: [
       "Couleur via le sélecteur de PixInsight (niveaux de gris sur image mono)",
       "Taille au curseur ou par Ctrl + clic droit glissé",
-      "Opacité plafonnée par trait, comme dans Photoshop",
+      "Opacité plafonnée par trait : repasser sur un trait déjà levé fonce à nouveau",
       "Dégradé du bord de 0 à 100 %",
       "Annulation trait par trait, puis validation en une seule étape annulable"
     ],
     menu: "Script › AstrOlivier › PixInk",
-    requires: "PixInsight 1.9+ (moteur V8)",
-    version: "1.0.0",
+    requires: "PixInsight 1.9.6+",
+    version: "1.0.1",
     license: "MIT",
     origin: "Création",
     repo: "https://github.com/Johnpetrucci28/PixInk"
-  },
-  {
-    id: "IAStamp",
-    name: "IA Stamp",
-    category: "retouche",
-    tagline: "Un tampon génératif : peignez un défaut, il disparaît.",
-    summary: "Peignez un halo résiduel, une traînée de satellite ou un pixel chaud, cliquez « Tamponner » : la zone est régénérée par un modèle d'inpainting (LaMa) ou par un algorithme classique, directement sur les données linéaires.",
-    features: [
-      "Inpainting génératif LaMa (Apache 2.0) ou repli OpenCV sans réseau de neurones",
-      "Travaille en données linéaires, aperçu STF pendant qu'on peint",
-      "Copie de travail : l'image n'est modifiée qu'à la validation",
-      "En-têtes FITS et solution astrométrique conservés"
-    ],
-    menu: "Script › AstrOlivier › IA Stamp",
-    requires: "PixInsight 1.9.4+, Python 3 (voir INSTALLATION_PYTHON.md)",
-    version: "1.0",
-    license: "MIT",
-    origin: "Création",
-    repo: "https://github.com/Johnpetrucci28/Generative_stamp_for_pixinsight"
-  },
-  {
-    id: "CanonBandingReduction",
-    name: "Canon Banding Reduction 0.9.4",
-    category: "correction",
-    tagline: "Le classique anti-bandes des reflex Canon, horizontal et vertical.",
-    summary: "Version modifiée du script de Georg Viehoever. Ajoute la correction des bandes verticales, un aperçu zoomable et une bascule avant / après.",
-    features: [
-      "Correction des bandes verticales (médianes de colonnes) en plus des horizontales",
-      "Zoom avant / arrière / 1:1 et molette dans l'aperçu",
-      "Case « Corrected View » pour comparer avant / après"
-    ],
-    menu: "Script › AstrOlivier › CanonBandingReduction",
-    requires: "PixInsight 1.8.9+",
-    version: "0.9.4",
-    license: "GPL v3",
-    origin: "Fork — d'après Georg Viehoever (2009-2013)"
   },
   {
     id: "SuperWBPP",
@@ -193,7 +158,7 @@ var SCRIPTS = [
       "Super-luminance synthétique à partir des couches choisies"
     ],
     menu: "Script › Batch Processing › SuperWBPP",
-    requires: "PixInsight 1.9+",
+    requires: "PixInsight 1.9.6+",
     version: "—",
     license: "Selon la licence de WBPP (Pleiades Astrophoto)",
     origin: "Fork — d'après WBPP",

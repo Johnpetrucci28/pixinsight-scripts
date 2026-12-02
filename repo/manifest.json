@@ -1,8 +1,8 @@
 {
   "SpectralStarMix": {
-    "fileName": "SpectralStarMix-1.0.zip",
-    "hash": "fbd18e6c849f95f03b84546dfec7ac902615e268",
-    "sha1": "54238c473e16689e151b00dac0082a6139d69164",
+    "fileName": "SpectralStarMix-1.1.zip",
+    "hash": "f31fde8c1f7da5f805492d3c953f733b4e03ee90",
+    "sha1": "fdf8c1a57eacfb93047b2fcf3c254101f9348797",
     "releaseDate": "20261202"
   },
   "MixHaL": {
@@ -24,9 +24,9 @@
     "releaseDate": "20261202"
   },
   "DrizzleStack": {
-    "fileName": "DrizzleStack-1.0.zip",
-    "hash": "bb1c92d3cf85819f2d558031fef4494dd777dfdb",
-    "sha1": "486f853efc01c9e430b1e210ebb9f1f66d47ed0a",
+    "fileName": "DrizzleStack-1.1.zip",
+    "hash": "9e1a604a07fd704246609e2300dc32974e4cda25",
+    "sha1": "f91ca22f75bc4e038fb87292bf2fb517b20925d3",
     "releaseDate": "20261202"
   },
   "BatchSaveWorkspace": {
@@ -36,21 +36,9 @@
     "releaseDate": "20261202"
   },
   "PixInk": {
-    "fileName": "PixInk-1.0.0.zip",
-    "hash": "973f6b0bd63aa72ea8cbf0daac735e067c5c0e06",
-    "sha1": "717da8c772061d4cbf3f507c0e4c45ccaab5dffa",
-    "releaseDate": "20261202"
-  },
-  "IAStamp": {
-    "fileName": "IAStamp-1.0.zip",
-    "hash": "1ec4fcd965260cb6ff1391288841691e5478b2c7",
-    "sha1": "01cb6d1d2c6f136a75488b88d085c1099c73563b",
-    "releaseDate": "20261202"
-  },
-  "CanonBandingReduction": {
-    "fileName": "CanonBandingReduction-0.9.4.zip",
-    "hash": "4d4ffcab86ff95e6ddb9d39337e6a8726fa7430a",
-    "sha1": "223ac00773f2de0381f1b28b5a98eba2c667de47",
+    "fileName": "PixInk-1.0.1.zip",
+    "hash": "e8233b01337c7c4410e504ec7e29d5ad5134a781",
+    "sha1": "0dfebb329ce064c60b8574e5bfb5a591cf5a9a0d",
     "releaseDate": "20261202"
   }
 }
