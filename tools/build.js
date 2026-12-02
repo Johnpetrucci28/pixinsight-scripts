@@ -87,6 +87,12 @@ const keep = new Set(["updates.xri", "manifest.json"]);
 for (const s of scripts) {
   const dir = path.join(SRC, s.id);
   if (!fs.existsSync(dir)) throw new Error("Dossier manquant : scripts/" + s.id);
+  // « noRepo » dans data.js : zip du site seulement, pas de paquet dans le dépôt PixInsight
+  if (s.noRepo) {
+    makeZip(s.id, s.id, path.join(DL, s.id + ".zip"));
+    console.log("site seul  downloads/" + s.id + ".zip  (hors dépôt PixInsight)");
+    continue;
+  }
   const hash = contentHash(dir);
   const fileName = `${s.id}-${s.version}.zip`;
   const pkg = path.join(REPO, fileName);
@@ -128,7 +134,7 @@ const pkgXml = s => {
 };
 // Un élément <platform> par plage de versions (« pi » dans data.js, sinon PI_VERSIONS).
 const groups = {};
-for (const s of scripts) (groups[s.pi || PI_VERSIONS] = groups[s.pi || PI_VERSIONS] || []).push(s);
+for (const s of scripts.filter(x => !x.noRepo)) (groups[s.pi || PI_VERSIONS] = groups[s.pi || PI_VERSIONS] || []).push(s);
 const platforms = Object.keys(groups).map(v =>
   `   <platform os="all" arch="noarch" version="${v}">\n${groups[v].map(pkgXml).join("\n")}\n   </platform>`
 ).join("\n");
@@ -144,5 +150,5 @@ ${platforms}
 `;
 fs.writeFileSync(path.join(REPO, "updates.xri"), xri, "utf8");
 fs.writeFileSync(MANIFEST, JSON.stringify(next, null, 2) + "\n", "utf8");
-console.log(`\nrepo/updates.xri : ${scripts.length} paquets.`);
+console.log(`\nrepo/updates.xri : ${scripts.filter(x => !x.noRepo).length} paquets.`);
 console.log("À faire ensuite : signer repo/updates.xri (CodeSign), puis commit + push.");

@@ -89,6 +89,7 @@
         "<dt>Licence</dt><dd>" + esc(s.license) + "</dd>" +
       "</dl>" +
       (s.soon ? '<p class="note">Ce script est encore en développement : il sera publié ici dès qu\'il sera prêt.</p>' : "") +
+      (s.noRepo ? '<p class="note">Installation manuelle uniquement pour l\'instant : ce script n\'est pas encore proposé par le dépôt de mises à jour.</p>' : "") +
       '<div class="sheet-actions">' + actions + "</div>";
 
     sheet.classList.add("open"); overlay.classList.add("open");

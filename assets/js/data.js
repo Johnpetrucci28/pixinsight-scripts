@@ -104,7 +104,7 @@ var SCRIPTS = [
     ],
     menu: "Script › AstrOlivier › DrizzleStack",
     requires: "PixInsight 1.9.6 (build 1713+), StarAlignment avec « Generate drizzle data »",
-    version: "1.1",
+    version: "1.2",
     pi: "1.9.6.1713:1.9.99",
     license: "MIT",
     origin: "Création"
@@ -165,6 +165,6 @@ var SCRIPTS = [
     version: "1.0.0",
     license: "PCL 2.0",
     origin: "Dérivé de code Pleiades Astrophoto",
-    soon: true
+    noRepo: true
   }
 ];
