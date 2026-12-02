@@ -122,7 +122,6 @@ var SCRIPTS = [
     requires: "PixInsight 1.9.6+",
     version: "1.0.1",
     license: "MIT",
-    origin: "Création",
-    repo: "https://github.com/Johnpetrucci28/PixInk"
+    origin: "Création"
   }
 ];
