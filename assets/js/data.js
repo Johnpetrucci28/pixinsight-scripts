@@ -1,5 +1,6 @@
-/* Catalogue des scripts. Pour en ajouter un : copier un bloc, remplir les champs,
-   déposer le dossier dans scripts/<id>/ puis relancer tools/build-zips.ps1. */
+/* Catalogue des scripts : source unique du site ET du dépôt de mises à jour PixInsight.
+   Pour en ajouter un : copier un bloc, déposer le dossier dans scripts/<id>/, l'ajouter
+   à la liste blanche de .gitignore, puis lancer « node tools/build.js ». */
 var GH_USER = "Johnpetrucci28";
 var GH_REPO = "pixinsight-scripts";
 
@@ -27,7 +28,7 @@ var SCRIPTS = [
       "Saturation, vibrance et aperçu par étirement hyperbolique (GHS)",
       "Sortie linéaire par défaut, prête à réinjecter dans votre traitement"
     ],
-    menu: "Script › Utilities › SpectralStarMix",
+    menu: "Script › AstrOlivier › SpectralStarMix",
     requires: "PixInsight 1.8.9+",
     version: "1.0",
     license: "MIT",
@@ -45,9 +46,28 @@ var SCRIPTS = [
       "Mode 3 : Screen + égalisation locale (LHE)",
       "Aperçu actualisable dans une fenêtre dédiée"
     ],
-    menu: "Script › Execute Script File…",
+    menu: "Script › AstrOlivier › Mix Ha-Luminance",
     requires: "PixInsight 1.9+ (moteur V8)",
     version: "1.0",
+    license: "MIT",
+    origin: "Création"
+  },
+  {
+    id: "SHORGBMix",
+    name: "SHO + RVB Mix",
+    category: "couleur",
+    tagline: "Injecter Hα, OIII et SII dans une image RVB, couche par couche.",
+    summary: "Ajoute jusqu'à trois couches bande étroite à une image RVB, avec un réglage indépendant pour chacune : poids, fond, gamma, couleur de projection et soustraction du continuum. Luminance et masque optionnels, palette Foraxx dynamique incluse.",
+    features: [
+      "Poids, fond, gamma et couleur de projection propres à chaque couche",
+      "Soustraction du continuum par couche (largeur de bande et canal de référence)",
+      "Fusion par addition, écran ou maximum ; palettes SHO, HOO ou Foraxx dynamique",
+      "Masque optionnel : inversion, dilatation, fondu, opacité",
+      "Luminance optionnelle par la méthode du rapport, sur données linéaires"
+    ],
+    menu: "Script › AstrOlivier › SHORGBMix",
+    requires: "PixInsight 1.9+",
+    version: "1.2",
     license: "MIT",
     origin: "Création"
   },
@@ -63,7 +83,7 @@ var SCRIPTS = [
       "Lissage gaussien de sigma réglable",
       "Fonctionne avec 2 ou 3 masques ouverts"
     ],
-    menu: "Script › Utilities › FusionMasquesMax",
+    menu: "Script › AstrOlivier › FusionMasquesMax",
     requires: "PixInsight 1.8.9+",
     version: "1.0",
     license: "MIT",
@@ -82,7 +102,7 @@ var SCRIPTS = [
       "Résolution astrométrique de l'empilement, puis du drizzle",
       "Tout est enregistré dans le dossier racine"
     ],
-    menu: "Script › Execute Script File…",
+    menu: "Script › AstrOlivier › DrizzleStack",
     requires: "PixInsight 1.9.6+, StarAlignment avec « Generate drizzle data »",
     version: "1.0",
     license: "MIT",
@@ -100,7 +120,7 @@ var SCRIPTS = [
       "Préfixe et suffixe facultatifs",
       "Écrasement des fichiers existants au choix"
     ],
-    menu: "Script › Utilities › BatchSaveWorkspace",
+    menu: "Script › AstrOlivier › BatchSaveWorkspace",
     requires: "PixInsight 1.9+ (moteur V8)",
     version: "1.0",
     license: "MIT",
@@ -119,7 +139,7 @@ var SCRIPTS = [
       "Dégradé du bord de 0 à 100 %",
       "Annulation trait par trait, puis validation en une seule étape annulable"
     ],
-    menu: "Script › PixInk › Pinceau",
+    menu: "Script › AstrOlivier › PixInk",
     requires: "PixInsight 1.9+ (moteur V8)",
     version: "1.0.0",
     license: "MIT",
@@ -138,7 +158,7 @@ var SCRIPTS = [
       "Copie de travail : l'image n'est modifiée qu'à la validation",
       "En-têtes FITS et solution astrométrique conservés"
     ],
-    menu: "Script › IA stamp › Generative Stamp",
+    menu: "Script › AstrOlivier › IA Stamp",
     requires: "PixInsight 1.9.4+, Python 3 (voir INSTALLATION_PYTHON.md)",
     version: "1.0",
     license: "MIT",
@@ -156,7 +176,7 @@ var SCRIPTS = [
       "Zoom avant / arrière / 1:1 et molette dans l'aperçu",
       "Case « Corrected View » pour comparer avant / après"
     ],
-    menu: "Script › Utilities › CanonBandingReduction",
+    menu: "Script › AstrOlivier › CanonBandingReduction",
     requires: "PixInsight 1.8.9+",
     version: "0.9.4",
     license: "GPL v3",

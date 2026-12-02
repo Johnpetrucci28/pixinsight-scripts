@@ -1,6 +1,8 @@
 
 #engine v8
 
+#feature-id    MixHaL : AstrOlivier > Mix Ha-Luminance
+#feature-info  Melange une couche Ha a la luminance (addition ponderee, Screen, Screen + LHE) avec apercu actualisable.
 /*
  * Mix Ha + Luminance — aperçu actualisable
  * PixInsight PJSR / moteur V8

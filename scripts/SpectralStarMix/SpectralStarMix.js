@@ -59,7 +59,7 @@
    plusieurs couches doivent etre recalees (echantillonnage pixel par pixel).
 */
 
-#feature-id    Utilities > SpectralStarMix
+#feature-id    SpectralStarMix : AstrOlivier > SpectralStarMix
 
 #feature-info  Melange 1 a 7 couches d'etoiles seules (L,R,V,B,SII,Ha,OIII) en une \
    image RVB, en ponderant chaque couche par son recouvrement spectral avec les \

@@ -11,7 +11,7 @@
 // Utilisation : Script > Execute Script File…
 // ============================================================================
 
-#feature-id    Utilities > BatchSaveWorkspace
+#feature-id    BatchSaveWorkspace : AstrOlivier > BatchSaveWorkspace
 #feature-info  Enregistre en lot les images ouvertes dans l'espace de travail.
 
 #include <pjsr/DataType.jsh>

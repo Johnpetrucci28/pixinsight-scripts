@@ -57,9 +57,25 @@
         <div>
           <span class="eyebrow astro">Mode d'emploi</span>
           <h2 id="install-title">Installation</h2>
-          <p class="section-lead">Trois minutes, une seule fois par script.</p>
+          <p class="section-lead">Le plus simple : ajouter mon dépôt à PixInsight, qui installe tous les scripts et les tient à jour.</p>
         </div>
       </div>
+      <div class="repo-box">
+        <h3>Mises à jour automatiques <span class="badge soon" id="repo-badge">Bientôt</span></h3>
+        <p class="note" id="repo-pending" style="margin:0 0 16px">Le dépôt est en cours de certification auprès de PixInsight : cette adresse sera active dans quelques jours. En attendant, utilisez l'installation manuelle ci-dessous.</p>
+        <ol>
+          <li><code>Resources › Updates › Manage Repositories…</code>, puis <strong>Add</strong>, et collez l'adresse :</li>
+        </ol>
+        <div class="repo-url">
+          <code id="repo-url">https://johnpetrucci28.github.io/pixinsight-scripts/repo/</code>
+          <button class="btn btn-sm btn-gold" type="button" id="copy-repo">Copier</button>
+        </div>
+        <ol start="2">
+          <li><code>Resources › Updates › Check for Updates…</code>, installez, puis redémarrez PixInsight.</li>
+          <li>Tous les scripts apparaissent dans <code>Script › AstrOlivier</code>. Les nouvelles versions arrivent toutes seules.</li>
+        </ol>
+      </div>
+      <p class="section-lead" style="margin:34px 0 18px">Ou, script par script, à la main :</p>
       <div class="steps">
         <div class="step">
           <h3>Télécharger</h3>

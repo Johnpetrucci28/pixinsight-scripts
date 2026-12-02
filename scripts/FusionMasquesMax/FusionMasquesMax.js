@@ -11,7 +11,7 @@
 //                ou simplement Script > Execute Script File...
 // ----------------------------------------------------------------------------
 
-#feature-id    Utilities > FusionMasquesMax
+#feature-id    FusionMasquesMax : AstrOlivier > FusionMasquesMax
 #feature-info  Fusionne 2 ou 3 masques niveaux de gris par maximum pixel à pixel, \
                avec dilatation et lissage gaussien optionnels.
 

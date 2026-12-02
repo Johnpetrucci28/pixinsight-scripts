@@ -121,4 +121,12 @@
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Copier l'adresse du dépôt de mises à jour
+  var copyBtn = document.getElementById("copy-repo");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var url = document.getElementById("repo-url").textContent.trim();
+    function done(ok) { copyBtn.textContent = ok ? "Copié ✓" : "Sélectionnez et copiez"; setTimeout(function () { copyBtn.textContent = "Copier"; }, 2200); }
+    try { navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
 })();

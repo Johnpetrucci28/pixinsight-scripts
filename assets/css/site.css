@@ -167,3 +167,10 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Dépôt de mises à jour PixInsight */
+.repo-box { padding: 28px clamp(20px, 3vw, 32px); border-radius: var(--radius); border: 1px solid rgba(220, 187, 120, .45); background: linear-gradient(160deg, rgba(220, 187, 120, .08), var(--surface)); }
+.repo-box h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.repo-box ol { padding-left: 1.3em; color: var(--fg-soft); display: grid; gap: 8px; }
+.repo-url { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0; }
+.repo-url code { font-size: .92rem; padding: 10px 14px; color: var(--gold-ink); overflow-wrap: anywhere; flex: 1 1 260px; }

@@ -5,3 +5,22 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *.bak
+
+# Dossiers de travail déplacés ici : jamais publiés
+/ForaxxPaletteV2/
+/SuperWBPP/
+/MergeMAsk.js
+/Mélange Ha luminance IC434_files/
+
+# scripts/ : liste blanche. Un script n'est publié que s'il est ajouté ici
+# (les scripts d'autres auteurs, HaloNet, Foraxx et SuperWBPP restent ignorés).
+/scripts/*
+!/scripts/SpectralStarMix/
+!/scripts/MixHaL/
+!/scripts/FusionMasquesMax/
+!/scripts/DrizzleStack/
+!/scripts/BatchSaveWorkspace/
+!/scripts/PixInk/
+!/scripts/IAStamp/
+!/scripts/CanonBandingReduction/
+!/scripts/SHORGBMix/

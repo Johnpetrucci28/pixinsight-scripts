@@ -1,6 +1,6 @@
 #engine v8
 
-#feature-id    PixInk : PixInk > Pinceau
+#feature-id    PixInk : AstrOlivier > PixInk
 #feature-info  Un pinceau libre a la Photoshop pour PixInsight -- couleur, taille, opacite, degrade (durete du bord).
 
 #include <pjsr/controls/SimpleColorDialog.js>

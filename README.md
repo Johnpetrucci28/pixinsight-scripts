@@ -5,31 +5,35 @@ Scripts PixInsight gratuits d'AstrOlivier, et le site qui les présente :
 
 | Script | Catégorie | Menu PixInsight |
 |---|---|---|
-| SpectralStarMix | Couleur | Script › Utilities › SpectralStarMix |
-| Mix Hα + Luminance | Couleur | Script › Execute Script File… |
-| Fusion de masques (max) | Masques | Script › Utilities › FusionMasquesMax |
-| DrizzleStack | Empilement | Script › Execute Script File… |
-| BatchSaveWorkspace | Utilitaires | Script › Utilities › BatchSaveWorkspace |
-| PixInk | Retouche | Script › PixInk › Pinceau |
-| IA Stamp | Retouche | Script › IA stamp › Generative Stamp |
-| Canon Banding Reduction 0.9.4 (fork) | Correction | Script › Utilities › CanonBandingReduction |
+| SpectralStarMix | Couleur | Script › AstrOlivier › SpectralStarMix |
+| Mix Hα + Luminance | Couleur | Script › AstrOlivier › Mix Ha-Luminance |
+| SHO + RVB Mix | Couleur | Script › AstrOlivier › SHORGBMix |
+| Fusion de masques (max) | Masques | Script › AstrOlivier › FusionMasquesMax |
+| DrizzleStack | Empilement | Script › AstrOlivier › DrizzleStack |
+| BatchSaveWorkspace | Utilitaires | Script › AstrOlivier › BatchSaveWorkspace |
+| PixInk | Retouche | Script › AstrOlivier › PixInk |
+| IA Stamp | Retouche | Script › AstrOlivier › IA Stamp |
+| Canon Banding Reduction 0.9.4 (fork) | Correction | Script › AstrOlivier › CanonBandingReduction |
 
 ## Installation
 
-1. Télécharger le zip du script depuis le site (ou cloner ce dépôt).
-2. PixInsight : `Script › Feature Scripts…` › **Add** › choisir le dossier › **Done**.
+**Dépôt de mises à jour PixInsight** (installe tout dans `Script › AstrOlivier` et tient à jour) :
+`Resources › Updates › Manage Repositories…` › **Add** › `https://johnpetrucci28.github.io/pixinsight-scripts/repo/`
+puis `Resources › Updates › Check for Updates…`.
+
+**À la main :** télécharger le zip du script sur le site, puis `Script › Feature Scripts…` › **Add**.
 
 ## Organisation du dépôt
 
 ```
 index.html, assets/   le site (GitHub Pages, aucune compilation)
-assets/js/data.js     le catalogue : une entrée par script
-scripts/<Nom>/        le code de chaque script
-downloads/<Nom>.zip   archives générées par tools/build-zips.ps1
+assets/js/data.js     le catalogue : source unique du site et du dépôt PixInsight
+scripts/<id>/         le code de chaque script (liste blanche dans .gitignore)
+downloads/<id>.zip    archives du site          } générées par
+repo/                 dépôt PixInsight (.xri)   } node tools/build.js
 ```
 
-Ajouter un script : créer `scripts/<Nom>/`, ajouter son entrée dans `assets/js/data.js`,
-lancer `tools/build-zips.ps1`, puis commit et push.
+Publier ou mettre à jour un script : voir [tools/PUBLIER.md](tools/PUBLIER.md).
 
 ## Licences
 
