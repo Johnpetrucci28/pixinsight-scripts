@@ -1,38 +1,38 @@
 {
   "SpectralStarMix": {
     "fileName": "SpectralStarMix-1.1.zip",
-    "hash": "26f5162fc6c98bd01e8d22d51d46729a3929716a",
-    "sha1": "d81a4f2dc1591b75de36eb38d76046907e12746b",
-    "releaseDate": "20261202"
+    "hash": "c966b24920f545cc251271b8ee302da9b2e8837c",
+    "sha1": "8dec56ba4fbb2551d120a0018d330c6ef095e250",
+    "releaseDate": "20261204"
   },
   "MixHaL": {
     "fileName": "MixHaL-1.0.zip",
-    "hash": "ad4e179b1e1ab1040eb0294f7d4c80c9de09d735",
-    "sha1": "d44acbc38636b9515adcea4080b63ac2695bd134",
-    "releaseDate": "20261202"
+    "hash": "6654323d75a17c9dd0b33fa68be619ef3c06b448",
+    "sha1": "63ab82b3092d7de7684cd2e136edf5f4650cc9b3",
+    "releaseDate": "20261204"
   },
   "SHORGBMix": {
     "fileName": "SHORGBMix-1.2.zip",
-    "hash": "943bece740bbcd2ba10e052b64d11c001a69fbc3",
-    "sha1": "981fe531506dfd06e92f1d48d1aa1f80d74a3037",
-    "releaseDate": "20261202"
+    "hash": "1712d71e57c826fe4d1b755f8cdbdc6bf7f30b24",
+    "sha1": "115984e8389314fecb845db1ec7a39b997c3615c",
+    "releaseDate": "20261204"
   },
   "FusionMasquesMax": {
     "fileName": "FusionMasquesMax-1.0.zip",
-    "hash": "a6321374a27d773f09a0fb7c14936b1199e4465b",
-    "sha1": "2aafa3e0af1f8e26689e88fb72d4744610e45502",
-    "releaseDate": "20261202"
+    "hash": "58e9a53b35399c46461ba8ae89be1dc0c36f79de",
+    "sha1": "768daef25c3f0f5c63da1ab50d59ab6ffa50f4a9",
+    "releaseDate": "20261204"
   },
   "BatchSaveWorkspace": {
     "fileName": "BatchSaveWorkspace-1.0.zip",
-    "hash": "a92a30334a23d488d0d32b15bb1be1493859abe6",
-    "sha1": "378183fea7f4d5f7b8efb163eaec8f2f3433f903",
-    "releaseDate": "20261202"
+    "hash": "244411828484a413090d911b1bb00f47bbc12e47",
+    "sha1": "5bcc1818e48ceb6076bcb6308909ac06bb9e3a1b",
+    "releaseDate": "20261204"
   },
   "PixInk": {
     "fileName": "PixInk-1.0.1.zip",
-    "hash": "e8233b01337c7c4410e504ec7e29d5ad5134a781",
-    "sha1": "0dfebb329ce064c60b8574e5bfb5a591cf5a9a0d",
-    "releaseDate": "20261202"
+    "hash": "5d5e26b8e82e7e6a5a019a3c6a3ce35fbea38343",
+    "sha1": "117acda0fc7429748c57877e2fdbace021616e7e",
+    "releaseDate": "20261204"
   }
 }

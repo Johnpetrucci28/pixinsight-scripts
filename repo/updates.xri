@@ -1,57 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xri version="1.0">
    <description>
-      <p>AstrOlivier : scripts PixInsight gratuits. Ils s'installent dans le menu Script &gt; AstrOlivier.</p>
+      <p>AstrOlivier : scripts PixInsight gratuits. Ils s&apos;installent dans le menu Script &gt; AstrOlivier.</p>
       <p>https://johnpetrucci28.github.io/pixinsight-scripts/</p>
    </description>
    <platform os="all" arch="noarch" version="1.9.6:1.9.99">
-      <package fileName="SpectralStarMix-1.1.zip" sha1="d81a4f2dc1591b75de36eb38d76046907e12746b" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/SpectralStarMix/SpectralStarMix.js">
+      <package fileName="SpectralStarMix-1.1.zip" sha1="8dec56ba4fbb2551d120a0018d330c6ef095e250" type="script" releaseDate="20261204" remove="src/scripts/AstrOlivier/SpectralStarMix/SpectralStarMix.js,src/scripts/AstrOlivier/SpectralStarMix/SpectralStarMix.xsgn">
          <title>SpectralStarMix 1.1</title>
          <description>
-            <p>Recompose une image d'étoiles couleur à partir de 1 à 7 couches « étoiles seules » (L, R, V, B, SII, Hα, OIII). Chaque filtre est pondéré par son recouvrement spectral avec la vision humaine : un Hα donne un rouge juste, un OIII un bleu-vert juste, sans réglage à l'œil.</p>
+            <p>Recompose une image d&apos;étoiles couleur à partir de 1 à 7 couches « étoiles seules » (L, R, V, B, SII, Hα, OIII). Chaque filtre est pondéré par son recouvrement spectral avec la vision humaine : un Hα donne un rouge juste, un OIII un bleu-vert juste, sans réglage à l&apos;œil.</p>
             <p>Menu : Script › AstrOlivier › SpectralStarMix. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#SpectralStarMix</p>
          </description>
       </package>
-      <package fileName="MixHaL-1.0.zip" sha1="d44acbc38636b9515adcea4080b63ac2695bd134" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/MixHaL/MixHaL.js">
+      <package fileName="MixHaL-1.0.zip" sha1="63ab82b3092d7de7684cd2e136edf5f4650cc9b3" type="script" releaseDate="20261204" remove="src/scripts/AstrOlivier/MixHaL/MixHaL.js,src/scripts/AstrOlivier/MixHaL/MixHaL.xsgn">
          <title>Mix Hα + Luminance 1.0</title>
          <description>
-            <p>Mélange une couche Hα à la luminance pour révéler les nébuleuses sans écraser le reste de l'image. Trois modes de fusion, un aperçu actualisable pour comparer avant de valider.</p>
+            <p>Mélange une couche Hα à la luminance pour révéler les nébuleuses sans écraser le reste de l&apos;image. Trois modes de fusion, un aperçu actualisable pour comparer avant de valider.</p>
             <p>Menu : Script › AstrOlivier › Mix Ha-Luminance. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#MixHaL</p>
          </description>
       </package>
-      <package fileName="SHORGBMix-1.2.zip" sha1="981fe531506dfd06e92f1d48d1aa1f80d74a3037" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/SHORGBMix/SHORGBMix.js">
+      <package fileName="SHORGBMix-1.2.zip" sha1="115984e8389314fecb845db1ec7a39b997c3615c" type="script" releaseDate="20261204" remove="src/scripts/AstrOlivier/SHORGBMix/SHORGBMix.js,src/scripts/AstrOlivier/SHORGBMix/SHORGBMix.xsgn">
          <title>SHO + RVB Mix 1.2</title>
          <description>
-            <p>Ajoute jusqu'à trois couches bande étroite à une image RVB, avec un réglage indépendant pour chacune : poids, fond, gamma, couleur de projection et soustraction du continuum. Luminance et masque optionnels, palette Foraxx dynamique incluse.</p>
+            <p>Ajoute jusqu&apos;à trois couches bande étroite à une image RVB, avec un réglage indépendant pour chacune : poids, fond, gamma, couleur de projection et soustraction du continuum. Luminance et masque optionnels, palette Foraxx dynamique incluse.</p>
             <p>Menu : Script › AstrOlivier › SHORGBMix. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#SHORGBMix</p>
          </description>
       </package>
-      <package fileName="FusionMasquesMax-1.0.zip" sha1="2aafa3e0af1f8e26689e88fb72d4744610e45502" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/FusionMasquesMax/FusionMasquesMax.js">
+      <package fileName="FusionMasquesMax-1.0.zip" sha1="768daef25c3f0f5c63da1ab50d59ab6ffa50f4a9" type="script" releaseDate="20261204" remove="src/scripts/AstrOlivier/FusionMasquesMax/FusionMasquesMax.js,src/scripts/AstrOlivier/FusionMasquesMax/FusionMasquesMax.xsgn">
          <title>Fusion de masques (max) 1.0</title>
          <description>
-            <p>Combine deux ou trois masques en niveaux de gris par maximum (et non minimum) : chaque zone protégée par l'un des masques le reste dans le résultat. Dilatation et lissage optionnels pour adoucir les transitions.</p>
+            <p>Combine deux ou trois masques en niveaux de gris par maximum (et non minimum) : chaque zone protégée par l&apos;un des masques le reste dans le résultat. Dilatation et lissage optionnels pour adoucir les transitions.</p>
             <p>Menu : Script › AstrOlivier › FusionMasquesMax. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#FusionMasquesMax</p>
          </description>
       </package>
-      <package fileName="BatchSaveWorkspace-1.0.zip" sha1="378183fea7f4d5f7b8efb163eaec8f2f3433f903" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/BatchSaveWorkspace/BatchSaveWorkspace.js">
+      <package fileName="BatchSaveWorkspace-1.0.zip" sha1="5bcc1818e48ceb6076bcb6308909ac06bb9e3a1b" type="script" releaseDate="20261204" remove="src/scripts/AstrOlivier/BatchSaveWorkspace/BatchSaveWorkspace.js,src/scripts/AstrOlivier/BatchSaveWorkspace/BatchSaveWorkspace.xsgn">
          <title>BatchSaveWorkspace 1.0</title>
          <description>
-            <p>Fini les « Enregistrer sous… » à la chaîne : cochez les fenêtres voulues, choisissez un dossier et un format, c'est fait.</p>
+            <p>Fini les « Enregistrer sous… » à la chaîne : cochez les fenêtres voulues, choisissez un dossier et un format, c&apos;est fait.</p>
             <p>Menu : Script › AstrOlivier › BatchSaveWorkspace. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#BatchSaveWorkspace</p>
          </description>
       </package>
-      <package fileName="PixInk-1.0.1.zip" sha1="0dfebb329ce064c60b8574e5bfb5a591cf5a9a0d" type="script" releaseDate="20261202" remove="src/scripts/AstrOlivier/PixInk/PixInk.js">
+      <package fileName="PixInk-1.0.1.zip" sha1="117acda0fc7429748c57877e2fdbace021616e7e" type="script" releaseDate="20261204" remove="src/scripts/AstrOlivier/PixInk/PixInk.js,src/scripts/AstrOlivier/PixInk/PixInk.xsgn">
          <title>PixInk 1.0.1</title>
          <description>
-            <p>Un pinceau à main levée : couleur, taille, opacité et dureté du bord réglables à la volée. On peint sur une copie de travail ; rien ne touche l'image tant qu'on n'a pas cliqué « Appliquer ».</p>
+            <p>Un pinceau à main levée : couleur, taille, opacité et dureté du bord réglables à la volée. On peint sur une copie de travail ; rien ne touche l&apos;image tant qu&apos;on n&apos;a pas cliqué « Appliquer ».</p>
             <p>Menu : Script › AstrOlivier › PixInk. Licence : MIT. Requis : PixInsight 1.9.6+.</p>
             <p>https://johnpetrucci28.github.io/pixinsight-scripts/#PixInk</p>
          </description>
       </package>
    </platform>
 </xri>
+<Signature developerId="AstrOlivier" timestamp="2026-12-04T17:59:47.345Z" encoding="Base64">yrt2UPHg57d5+dbkjMnqFYOC37UxjCbV7SSCAf+l38nG6/ORHijOJTazUqngDNpjDRAiFGOnSlTD3lxs3fLJDg==</Signature>
