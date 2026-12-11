@@ -28,7 +28,7 @@ var SCRIPTS = [
     ],
     menu: "Script › AstrOlivier › SpectralStarMix",
     requires: "PixInsight 1.9.6+",
-    version: "1.1",
+    version: "1.1.1",
     license: "MIT",
     origin: "Création"
   },
@@ -46,7 +46,7 @@ var SCRIPTS = [
     ],
     menu: "Script › AstrOlivier › Mix Ha-Luminance",
     requires: "PixInsight 1.9.6+",
-    version: "1.0",
+    version: "1.0.1",
     license: "MIT",
     origin: "Création"
   },
@@ -65,7 +65,7 @@ var SCRIPTS = [
     ],
     menu: "Script › AstrOlivier › SHORGBMix",
     requires: "PixInsight 1.9.6+",
-    version: "1.2",
+    version: "1.2.1",
     license: "MIT",
     origin: "Création"
   },
@@ -83,7 +83,7 @@ var SCRIPTS = [
     ],
     menu: "Script › AstrOlivier › FusionMasquesMax",
     requires: "PixInsight 1.9.6+",
-    version: "1.0",
+    version: "1.0.1",
     license: "MIT",
     origin: "Création"
   },
@@ -101,7 +101,7 @@ var SCRIPTS = [
     ],
     menu: "Script › AstrOlivier › BatchSaveWorkspace",
     requires: "PixInsight 1.9.6+",
-    version: "1.0",
+    version: "1.0.1",
     license: "MIT",
     origin: "Création"
   },
@@ -120,7 +120,7 @@ var SCRIPTS = [
     ],
     menu: "Script › AstrOlivier › PixInk",
     requires: "PixInsight 1.9.6+",
-    version: "1.0.1",
+    version: "1.0.2",
     license: "MIT",
     origin: "Création"
   }

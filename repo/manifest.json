@@ -1,38 +1,38 @@
 {
   "SpectralStarMix": {
-    "fileName": "SpectralStarMix-1.1.zip",
-    "hash": "c966b24920f545cc251271b8ee302da9b2e8837c",
-    "sha1": "8dec56ba4fbb2551d120a0018d330c6ef095e250",
-    "releaseDate": "20261204"
+    "fileName": "SpectralStarMix-1.1.1.zip",
+    "hash": "6497fad044cde41e39344e5519c321a06acefdec",
+    "sha1": "a3d6ea15c004fc27f3189b465aa8e47ab4bd66a0",
+    "releaseDate": "20261211"
   },
   "MixHaL": {
-    "fileName": "MixHaL-1.0.zip",
-    "hash": "6654323d75a17c9dd0b33fa68be619ef3c06b448",
-    "sha1": "63ab82b3092d7de7684cd2e136edf5f4650cc9b3",
-    "releaseDate": "20261204"
+    "fileName": "MixHaL-1.0.1.zip",
+    "hash": "442305c4fff76d6d4353950a605321476efc5d7b",
+    "sha1": "71f68233dca69c3dc815d6a08677d8f813051ca3",
+    "releaseDate": "20261211"
   },
   "SHORGBMix": {
-    "fileName": "SHORGBMix-1.2.zip",
-    "hash": "1712d71e57c826fe4d1b755f8cdbdc6bf7f30b24",
-    "sha1": "115984e8389314fecb845db1ec7a39b997c3615c",
-    "releaseDate": "20261204"
+    "fileName": "SHORGBMix-1.2.1.zip",
+    "hash": "ed92f331f923e44c864e68084b57498db6db141a",
+    "sha1": "788daef57121d8b5cdda87ce2be28d3cea9763d1",
+    "releaseDate": "20261211"
   },
   "FusionMasquesMax": {
-    "fileName": "FusionMasquesMax-1.0.zip",
-    "hash": "58e9a53b35399c46461ba8ae89be1dc0c36f79de",
-    "sha1": "768daef25c3f0f5c63da1ab50d59ab6ffa50f4a9",
-    "releaseDate": "20261204"
+    "fileName": "FusionMasquesMax-1.0.1.zip",
+    "hash": "1f2f9cceedcc4a9ba63f822b7f081ec18d96d82f",
+    "sha1": "ca87c843a3f4b0870b98674ff2cdb3d58fa67c05",
+    "releaseDate": "20261211"
   },
   "BatchSaveWorkspace": {
-    "fileName": "BatchSaveWorkspace-1.0.zip",
-    "hash": "244411828484a413090d911b1bb00f47bbc12e47",
-    "sha1": "5bcc1818e48ceb6076bcb6308909ac06bb9e3a1b",
-    "releaseDate": "20261204"
+    "fileName": "BatchSaveWorkspace-1.0.1.zip",
+    "hash": "d639a205706dc163794e012217b60eac758efcfc",
+    "sha1": "c36057315c63a5c853382b12d81a632651b99c57",
+    "releaseDate": "20261211"
   },
   "PixInk": {
-    "fileName": "PixInk-1.0.1.zip",
-    "hash": "5d5e26b8e82e7e6a5a019a3c6a3ce35fbea38343",
-    "sha1": "117acda0fc7429748c57877e2fdbace021616e7e",
-    "releaseDate": "20261204"
+    "fileName": "PixInk-1.0.2.zip",
+    "hash": "757cf5acdf2581c6e10e23ae667ed547090d6dd2",
+    "sha1": "44a8acf3ff92c4112a5fda590ec71e0afefd6411",
+    "releaseDate": "20261211"
   }
 }

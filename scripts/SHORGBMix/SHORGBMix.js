@@ -95,7 +95,7 @@
 #include <pjsr/NumericControl.jsh>
 
 #define TITLE    "SHORGBMix"
-#define VERSION  "1.2"
+#define VERSION  "1.2.1"
 #define SETTINGS_KEY "SHORGBMix/params"
 #define TMP      "SHORGBtmp_"
 
